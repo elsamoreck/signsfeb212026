@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Her Signals & Make Your Move With Confidence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(38px, 9vw, 85px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 620px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Green Light Sections */
+        .greenlight {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .greenlight-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .greenlight-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .greenlight-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .greenlight-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .greenlight-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .greenlight-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .greenlight h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .greenlight p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .greenlight strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .greenlight em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Signals Box */
+        .signals-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .signals-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .signals-content {
+            padding: 20px 26px 26px;
+        }
+
+        .signals-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .signals-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .signals-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .signals-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Execute Box */
+        .execute-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .execute-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .execute-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .greenlight-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>DECISIVE ACTION</span>
+        </div>
+        <h1><span class="accent">READ HER<br>SIGNALS &<br>MAKE YOUR<br>MOVE WITH<br>CONFIDENCE</span></h1>
+        <p class="hero-sub">Stop second-guessing. Three unmistakable green lights that tell you she's ready—recognize them instantly and escalate with zero hesitation.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You miss opportunities because you can't read signals. She's giving you clear green lights—body language screaming interest, verbal cues begging you to escalate—but you hesitate, second-guess, and wait for more certainty. By the time you decide to act, she's lost interest or another guy who reads signals better has made his move. Your inability to recognize receptiveness and act decisively costs you more opportunities than any other dating failure.</p>
+            <p>These three green lights are unmistakable signals that she wants you to escalate physically, romantically, or sexually. They're not subtle hints—they're clear invitations that require immediate action. When you learn to recognize these signals and move with confidence, you stop missing windows and start capitalizing on attraction when it's peaking. This is how you read the room correctly and make your move at exactly the right moment every single time.</p>
+        </section>
+
+        <section class="greenlight">
+            <div class="greenlight-bg">01</div>
+            <div class="greenlight-content">
+                <div class="greenlight-header">
+                    <div class="greenlight-num"><span>01</span></div>
+                    <span class="greenlight-tag">GREEN LIGHT ONE</span>
+                </div>
+                <h2>SHE CREATES OPPORTUNITIES FOR TOUCH—ENGINEERED PROXIMITY</h2>
+                <p>When she's ready for physical escalation, she manufactures reasons to touch you or be touched. <strong>She "accidentally" bumps into you, asks to see your phone requiring closeness, touches your arm while laughing, or positions herself within your reach repeatedly. These are engineered opportunities begging you to escalate touch.</strong></p>
+                <p>Women don't accidentally create physical proximity with men they're not attracted to—they maintain distance. When she's repeatedly entering your space, touching you casually, or creating situations requiring closeness, she's giving explicit permission to escalate. <em>The manufactured proximity is her way of saying "touch me" without verbalizing it directly.</em></p>
+                <p>The signal is undeniable when it happens 3+ times in short period. Once could be accident. Twice might be coincidence. Three times of manufactured proximity is deliberate invitation. Your job is simple: reciprocate the touch, escalate slightly beyond what she initiated, then gauge her response and continue escalating.</p>
+                <div class="signals-box">
+                    <h3>UNMISTAKABLE SIGNALS TO WATCH FOR</h3>
+                    <div class="signals-content">
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>She touches your arm repeatedly while talking or laughing—creating physical contact to normalize touch between you.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Asks to see something on your phone requiring her to lean in close—manufactured reason for proximity.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Positions herself so you have to reach past her or brush against her—creating unavoidable physical contact.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Playfully hits or pushes you during conversation—initiating touch through playful physicality.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>"Accidentally" bumps into you repeatedly while walking—creating repeated physical contact that's clearly intentional.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>When these signals appear 3+ times in 20 minutes—she wants you to escalate touch immediately. Don't hesitate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="execute-box">
+                    <h3>HOW TO EXECUTE WITH CONFIDENCE</h3>
+                    <p>When she creates proximity or touches you, immediately reciprocate and escalate slightly. She touches your arm—place your hand on her shoulder or lower back. She leans in close—hold the proximity instead of pulling back. She bumps into you—guide her with hand on her waist. Then watch her response. If she accepts escalation without pulling back, continue escalating: hand holding, arm around her, pulling her closer. The manufactured proximity gave you permission—execute decisively.</p>
+                </div>
+            </div>
+        </greenlight>
+
+        <section class="greenlight">
+            <div class="greenlight-bg">02</div>
+            <div class="greenlight-content">
+                <div class="greenlight-header">
+                    <div class="greenlight-num"><span>02</span></div>
+                    <span class="greenlight-tag">GREEN LIGHT TWO</span>
+                </div>
+                <h2>PROLONGED EYE CONTACT WITH SMILING—INVITING INTIMACY</h2>
+                <p>Brief eye contact is normal. Prolonged eye contact while smiling is invitation. <strong>When she holds your gaze for 3+ seconds repeatedly, locks eyes across room with smile, or does the triangle gaze (eyes-lips-eyes), she's explicitly signaling romantic and sexual receptiveness.</strong></p>
+                <p>Women avoid sustained eye contact with men they're not interested in—it creates unwanted intimacy. When she deliberately holds eye contact beyond socially normal duration while smiling, she's creating charged moment and waiting for you to act. <em>The prolonged gaze is her nonverbal way of saying "kiss me" or "make a move"—she's giving you permission through her eyes.</em></p>
+                <p>The pattern matters more than single instance. One moment of eye contact means little. But when she repeatedly holds your gaze throughout interaction, looks at you then lips then back to eyes, or catches your eye across room and smiles—these are unmistakable invitations requiring immediate escalation.</p>
+                <div class="signals-box">
+                    <h3>UNMISTAKABLE SIGNALS TO WATCH FOR</h3>
+                    <div class="signals-content">
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Holds eye contact for 3+ seconds while smiling—creating intimate moment that feels charged and intentional.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Triangle gaze: looks at your eyes, then lips, then back to eyes—explicit signal she's thinking about kissing.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Catches your eye from across room, holds gaze and smiles—seeking your attention and inviting approach.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Maintains eye contact during silence instead of looking away awkwardly—comfortable with intimate intensity.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Pupils dilate noticeably during eye contact—biological arousal response she can't control consciously.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>When prolonged eye contact with smiling happens 3+ times in interaction—escalate romantically immediately.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="execute-box">
+                    <h3>HOW TO EXECUTE WITH CONFIDENCE</h3>
+                    <p>Next time she holds prolonged eye contact, hold it back without looking away. Let the tension build for 2-3 seconds. Then either: pull her closer physically while maintaining eye contact, say "Come here" with slight smile, or if you're already close go for the kiss—move in 80% of the way and let her close the gap. The prolonged eye contact already created intimate frame—your job is capitalizing on it decisively without hesitation.</p>
+                </div>
+            </div>
+        </greenlight>
+
+        <section class="greenlight">
+            <div class="greenlight-bg">03</div>
+            <div class="greenlight-content">
+                <div class="greenlight-header">
+                    <div class="greenlight-num"><span>03</span></div>
+                    <span class="greenlight-tag">GREEN LIGHT THREE</span>
+                </div>
+                <h2>SHE AGREES TO ISOLATION—WILLING TO BE ALONE WITH YOU</h2>
+                <p>The clearest green light exists: she willingly isolates herself with you. <strong>When she agrees to go to your place, leave party together, move to quieter location, or invites you to hers—she knows what isolation implies and she wants it. This is explicit consent to escalate sexually.</strong></p>
+                <p>Women don't isolate with men unless they trust them and want physical escalation. It's too vulnerable otherwise. When she agrees without hesitation to be alone with you, she's removed all social barriers and created opportunity for sex. <em>Her agreement to isolation is her green light for physical and sexual escalation—she wouldn't be alone with you if she didn't want this.</em></p>
+                <p>The test is simple: suggest isolation and observe response. "Let's get out of here" or "Want to continue this at my place?" If she agrees immediately or suggests isolation herself, you have explicit permission. If she hesitates, deflects, or declines—she's not ready. But agreement to isolation is unmistakable green light requiring confident execution.</p>
+                <div class="signals-box">
+                    <h3>UNMISTAKABLE SIGNALS TO WATCH FOR</h3>
+                    <div class="signals-content">
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Agrees to come to your place without hesitation—"Sure!" or "Sounds good" means she's ready for escalation.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Suggests going somewhere quieter or more private herself—she's creating the opportunity for you proactively.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Leaves party or bar with you willingly abandoning friends—prioritizing being alone with you over social group.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Invites you to her place—even clearer than agreeing to yours, she's explicitly creating sexual opportunity.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>Manufactures excuses for isolation: "Can you help me with something in my car/room?"—creating privacy.</p>
+                        </div>
+                        <div class="signals-item">
+                            <div class="bullet">✓</div>
+                            <p>When she willingly isolates—escalate physically and sexually with confidence. She gave explicit permission through action.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="execute-box">
+                    <h3>HOW TO EXECUTE WITH CONFIDENCE</h3>
+                    <p>Once isolated, don't waste time with excessive talking. Create comfort by putting on music or show, sit close on couch, and escalate touch immediately—hand on her leg, arm around her, pull her closer. Build tension through proximity and touch. Create extended eye contact. Then go for the kiss confidently. From there, escalate sexually based on her receptiveness—if she's kissing enthusiastically, move toward bedroom. She agreed to isolation knowing what it meant—execute decisively.</p>
+                </div>
+            </div>
+        </greenlight>
+
+        <div class="bottom-block">
+            <p>Three unmistakable green lights that demand immediate action. She creates opportunities for touch through engineered proximity—reciprocate immediately and escalate slightly, if she accepts continue escalating toward kiss. Prolonged eye contact with smiling—hold it back and build tension, then pull her closer or go for kiss while maintaining eye contact. She agrees to isolation—escalate physically and sexually with confidence once alone, she gave explicit permission by isolating. Stop hesitating. Start recognizing signals and acting decisively when attraction is peaking.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Read Signals and Escalate With Confidence?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that teaches you to recognize green lights and capitalize on attraction decisively.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
